@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Config Bus Avanzato</title>
+</head>
+<body>
+  <h2>Configura Linee Autobus</h2>
+  <p>Aggiungi più linee, fermate e orari (feriale/festivo)</p>
+
+  <textarea id="scheduleData" rows="15" cols="40">[
+  {
+    "line": "700",
+    "type": "weekday",
+    "stops": ["Centro", "Stazione", "Ospedale"],
+    "times": [
+      ["07:15","07:30","08:00"],
+      ["07:20","07:35","08:05"],
+      ["07:25","07:40","08:10"]
+    ]
+  },
+  {
+    "line": "700",
+    "type": "holiday",
+    "stops": ["Centro", "Stazione", "Ospedale"],
+    "times": [
+      ["08:00","08:30","09:00"],
+      ["08:05","08:35","09:05"],
+      ["08:10","08:40","09:10"]
+    ]
+  }
+]</textarea><br><br>
+
+  <button onclick="save()">Salva</button>
+
+  <script>
+    function save() {
+      var options = {
+        scheduleData: document.getElementById('scheduleData').value
+      };
+      var return_to = getQueryParam('return_to', 'pebblejs://close#');
+      document.location = return_to + encodeURIComponent(JSON.stringify(options));
+    }
+
+    function getQueryParam(variable, defaultValue) {
+      var query = location.search.substring(1);
+      var vars = query.split('&');
+      for (var i=0; i<vars.length; i++) {
+        var pair = vars[i].split('=');
+        if (pair[0] === variable) {
+          return decodeURIComponent(pair[1]);
+        }
+      }
+      return defaultValue || false;
+    }
+  </script>
+</body>
+</html>
